@@ -1,0 +1,126 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/anybody/standard.css';
+@import '@fontsource-variable/hanken-grotesk/wght.css';
+
+/*
+ * Two accents with fixed meanings: cyan is what the tracker sees (hands, camera,
+ * detection), violet is what you are doing to the picture (modes, effects, actions).
+ */
+@theme {
+  --color-*: initial;
+  --color-stage: #07070b;
+  --color-panel: #101017;
+  --color-raised: #1a1a25;
+  --color-line: #2a2a3a;
+  --color-ink: #eceaf4;
+  --color-muted: #a19db5;
+  --color-violet: #a487ff;
+  --color-cyan: #5ce1e6;
+  --color-alert: #ff8095;
+  --color-black: #000;
+
+  --font-sans: 'Hanken Grotesk Variable', system-ui, sans-serif;
+  --font-display: 'Anybody Variable', 'Hanken Grotesk Variable', sans-serif;
+
+  --radius-sm: 3px;
+  --radius-md: 5px;
+}
+
+@layer base {
+  html {
+    background: var(--color-stage);
+    color: var(--color-ink);
+    color-scheme: dark;
+    font-size: 15px;
+  }
+
+  body {
+    min-height: 100dvh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #root {
+    min-height: 100dvh;
+  }
+
+  button:not(:disabled),
+  select:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-cyan);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--color-violet);
+    color: var(--color-stage);
+  }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@utility display-type {
+  font-family: var(--font-display);
+  font-weight: 640;
+  letter-spacing: -0.01em;
+  line-height: 0.98;
+}
+
+.slider {
+  appearance: none;
+  width: 100%;
+  height: 20px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.slider::-webkit-slider-runnable-track {
+  height: 3px;
+  background: linear-gradient(
+    to right,
+    var(--color-violet) var(--fill),
+    var(--color-line) var(--fill)
+  );
+}
+
+.slider::-moz-range-track {
+  height: 3px;
+  background: var(--color-line);
+}
+
+.slider::-moz-range-progress {
+  height: 3px;
+  background: var(--color-violet);
+}
+
+.slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 9px;
+  height: 17px;
+  margin-top: -7px;
+  border-radius: 2px;
+  background: var(--color-ink);
+}
+
+.slider::-moz-range-thumb {
+  width: 9px;
+  height: 17px;
+  border: 0;
+  border-radius: 2px;
+  background: var(--color-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
