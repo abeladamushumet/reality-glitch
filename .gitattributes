@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.task binary
+*.tflite binary
+*.webm binary
+*.mjpeg binary
+*.png binary
+*.jpg binary
